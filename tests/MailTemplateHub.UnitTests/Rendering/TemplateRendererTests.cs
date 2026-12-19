@@ -49,6 +49,23 @@ public class TemplateRendererTests
     }
 
     [Fact]
+    public void Keeps_a_giphy_image_url_intact_including_its_query()
+    {
+        // GIPHY forbids changing or stripping its media URLs (spec 15).
+        const string url = "https://media1.giphy.com/media/v1.abc/x1/giphy-downsized.gif?cid=1&amp;rid=g.gif&amp;ct=g";
+        var mjml = $"""
+            <mjml><mj-body><mj-section><mj-column>
+              <mj-image src="{url}" alt="A dog dancing" width="480px" align="center" />
+            </mj-column></mj-section></mj-body></mjml>
+            """;
+
+        var result = _renderer.Render(Request(Content(mjml: mjml, html: "", kind: EditorKind.Mjml)));
+
+        Assert.Contains($"src=\"{url}\"", result.Html);
+        Assert.Contains("alt=\"A dog dancing\"", result.Html);
+    }
+
+    [Fact]
     public void Html_encodes_text_variable_values()
     {
         var result = _renderer.Render(Request(Content(),

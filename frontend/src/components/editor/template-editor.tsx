@@ -6,10 +6,12 @@ import { useSession } from "@/lib/hooks/use-session";
 import { queryKeys } from "@/lib/query/query-keys";
 import type { EditorKind, Template, TemplateContentInput, TemplateVariable } from "@/lib/schemas/templates";
 import { applyPlaceholder, type PlaceholderRole } from "@/lib/mjml-placeholders";
+import { appendGif, giphyVisible, type PlacedGif } from "@/lib/giphy";
 import { getAiCapabilities } from "@/lib/api/ai";
 import { AiEditDialog } from "@/components/editor/ai-edit-dialog";
 import { CopyRewriteDialog, type RewriteTarget } from "@/components/editor/copy-rewrite-dialog";
 import { EditorKindSwitcher } from "@/components/editor/editor-kind-switcher";
+import { GiphyDialog } from "@/components/editor/giphy-dialog";
 import { ImagePlaceholdersPanel } from "@/components/editor/image-placeholders-panel";
 import { MjmlSourceEditor } from "@/components/editor/mjml-source-editor";
 import { PreviewPane } from "@/components/editor/preview-pane";
@@ -176,6 +178,24 @@ export function TemplateEditor({ template }: { template: Template }) {
   const applyImagePlaceholder = (role: PlaceholderRole, imageUrl: string | null) => {
     setSource((current) => applyPlaceholder(current, role, imageUrl));
     setGrapesKey((k) => k + 1);
+    markDirty();
+  };
+
+  const insertGifRef = useRef<((gif: PlacedGif) => void) | null>(null);
+  const addGif = (gif: PlacedGif) => {
+    if (tab === "visual" && insertGifRef.current) {
+      insertGifRef.current(gif);
+      toast.success("GIF added");
+    } else {
+      const next = appendGif(source, gif, editorKind === "html" ? "html" : "mjml");
+      if (next === source) {
+        toast.error("Couldn't add the GIF: the template has no <mj-body>.");
+        return;
+      }
+      setSource(next);
+      setGrapesKey((k) => k + 1);
+      toast.success("GIF added at the end of the email");
+    }
     markDirty();
   };
 
@@ -375,6 +395,7 @@ export function TemplateEditor({ template }: { template: Template }) {
               initialMjml={source}
               onChange={(mjml) => { setSource(mjml); markDirty(); }}
               onRewriteText={canRewrite ? setRewrite : undefined}
+              insertGifRef={insertGifRef}
             />
           )}
           {tab === "mjml" && (
@@ -394,14 +415,17 @@ export function TemplateEditor({ template }: { template: Template }) {
             variables={variables}
             onChange={(next) => { setVariables(next); markDirty(); }}
           />
-          {showVisual && (
-            <>
-              <p className="border-y-2 px-3 py-2.5 font-mono text-[11px] font-bold tracking-[0.06em] text-muted-foreground uppercase dark:border-y dark:font-sans dark:font-medium">
-                Images
-              </p>
-              <ImagePlaceholdersPanel currentMjml={source} onChange={applyImagePlaceholder} />
-            </>
+          {(showVisual || giphyVisible) && (
+            <p className="border-y-2 px-3 py-2.5 font-mono text-[11px] font-bold tracking-[0.06em] text-muted-foreground uppercase dark:border-y dark:font-sans dark:font-medium">
+              Images
+            </p>
           )}
+          {giphyVisible && (
+            <div className="px-3 pt-3">
+              <GiphyDialog onInsert={addGif} />
+            </div>
+          )}
+          {showVisual && <ImagePlaceholdersPanel currentMjml={source} onChange={applyImagePlaceholder} />}
         </aside>
       </div>
 

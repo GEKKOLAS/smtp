@@ -4,7 +4,8 @@ import { listAssets, setAssetVisibility, uploadFile } from "@/lib/api/assets";
 import { listBrandFonts, listBrandKits } from "@/lib/api/brand-kits";
 import { brandBlocks } from "@/lib/brand-blocks";
 import type { RewriteTarget } from "@/components/editor/copy-rewrite-dialog";
-import { useEffect, useRef } from "react";
+import { gifToMjml, gifToMjmlSection, type PlacedGif } from "@/lib/giphy";
+import { type RefObject, useEffect, useRef } from "react";
 import "grapesjs/dist/css/grapes.min.css";
 import "./grapes-editor-theme.css";
 
@@ -13,6 +14,23 @@ interface GrapesEditorProps {
   onChange: (mjml: string, projectData: unknown) => void;
   /** Present when the AI copy assistant is available: adds "Rewrite" to text and button toolbars. */
   onRewriteText?: (target: RewriteTarget) => void;
+  /** Filled while the editor is ready: places a GIF after the selected block, or at the end. */
+  insertGifRef?: RefObject<((gif: PlacedGif) => void) | null>;
+}
+
+function insertGif(editor: import("grapesjs").Editor, gif: PlacedGif) {
+  // Walk up from the selection to the block that sits directly in a column.
+  let block = editor.getSelected();
+  while (block && block.get("type") !== "mj-column" && block.parent()?.get("type") !== "mj-column") {
+    block = block.parent();
+  }
+  const column = block?.get("type") === "mj-column" ? block : block?.parent();
+
+  const added = column
+    ? column.append(gifToMjml(gif), block === column ? {} : { at: block!.index() + 1 })
+    : editor.getWrapper()?.findType("mj-body")[0]?.append(gifToMjmlSection(gif));
+  const image = added?.[0] && (added[0].get("type") === "mj-image" ? added[0] : added[0].findType("mj-image")[0]);
+  if (image) editor.select(image, { scroll: true });
 }
 
 const REWRITABLE: Record<string, RewriteTarget["kind"]> = { "mj-text": "body", "mj-button": "cta" };
@@ -29,7 +47,7 @@ function escapeText(value: string): string {
  * the user's public images; uploads go through our presigned flow and are
  * auto-published so the resulting URL is stable in saved templates.
  */
-export function GrapesEditor({ initialMjml, onChange, onRewriteText }: GrapesEditorProps) {
+export function GrapesEditor({ initialMjml, onChange, onRewriteText, insertGifRef }: GrapesEditorProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const onChangeRef = useRef(onChange);
   const onRewriteRef = useRef(onRewriteText);
@@ -159,10 +177,13 @@ export function GrapesEditor({ initialMjml, onChange, onRewriteText }: GrapesEdi
       };
       editor.on("update", emit);
       editor.on("component:update", emit);
+
+      if (insertGifRef) insertGifRef.current = (gif) => editor && insertGif(editor, gif);
     })();
 
     return () => {
       disposed = true;
+      if (insertGifRef) insertGifRef.current = null;
       editor?.destroy();
     };
     // Initialize once; parent controls remounting via a key when the source changes externally.

@@ -19,6 +19,9 @@ MJML source. Accessibility: shadcn/Radix primitives, focus management in dialogs
 
 ## Pages
 
+### / (landing)
+Public page; signed-in visitors continue to the app. See [15-landing-and-giphy.md](15-landing-and-giphy.md).
+
 ### /login · /register · /reset-password `(auth)`
 | | |
 |---|---|

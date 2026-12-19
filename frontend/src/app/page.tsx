@@ -1,22 +1,27 @@
-"use client";
+import { LandingPage } from "@/components/landing/landing-page";
+import { SignedInRedirect } from "@/components/landing/signed-in-redirect";
+import type { Metadata } from "next";
+import { cookies } from "next/headers";
 
-import { homePath } from "@/lib/hooks/use-media-query";
-import { useSession } from "@/lib/hooks/use-session";
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+const title = "Mail Template Hub: email templates sent from your own inbox";
+const description =
+  "Design an email once, fill in the names, and send it from your own Gmail or Outlook address. Replies come back to you.";
 
-export default function Home() {
-  const router = useRouter();
-  const { data: user, isLoading } = useSession();
+export const metadata: Metadata = {
+  title,
+  description,
+  openGraph: { title, description, type: "website" },
+};
 
-  useEffect(() => {
-    if (isLoading) return;
-    router.replace(user ? homePath() : "/login");
-  }, [isLoading, user, router]);
-
-  return (
-    <div className="flex min-h-full flex-1 items-center justify-center">
-      <p className="text-sm text-muted-foreground">Loading…</p>
-    </div>
+export default async function Home() {
+  // The readable CSRF cookie is set and cleared together with the session. Checking it here keeps
+  // the landing page from flashing in front of people who are already signed in.
+  const maySignedIn = (await cookies()).has("mth_csrf");
+  return maySignedIn ? (
+    <SignedInRedirect>
+      <LandingPage />
+    </SignedInRedirect>
+  ) : (
+    <LandingPage />
   );
 }

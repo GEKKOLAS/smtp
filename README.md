@@ -15,6 +15,8 @@ sun/moon button; the choice is remembered. Screenshots use demo data.
 
 |                                                                     |                                                                     |
 | :-----------------------------------------------------------------: | :-----------------------------------------------------------------: |
+| ![Landing page, light](docs/screenshots/landing-light.png)          | ![Landing page, dark](docs/screenshots/landing-dark.png)            |
+| The public landing page, with a letter you can address and postmark | The same page in Nocturne                                           |
 | ![Dashboard, light](docs/screenshots/dashboard-light.png)          | ![Dashboard, dark](docs/screenshots/dashboard-dark.png)            |
 | Dashboard — setup progress, 30-day KPIs, send volume, replies waiting | The same dashboard in Nocturne                                     |
 | ![Template editor](docs/screenshots/template-editor-visual-light.png) | ![Template preview](docs/screenshots/template-editor-preview-dark.png) |
@@ -59,6 +61,8 @@ sun/moon button; the choice is remembered. Screenshots use demo data.
   handle, zoom, and a simulated dark-mode inbox to sanity-check how clients recolor the email.
 - **Asset library** — presigned direct-to-storage uploads (MinIO/S3) with image/GIF/document
   support, dedupe, and per-user quota.
+- **GIFs from GIPHY** — search and add a GIF without leaving the editor. It links to GIPHY's own
+  copy, as their rules require, and carries an editable description for screen readers.
 - **Scheduled & tracked sending** — queue, schedule, or test-send to yourself; per-recipient
   status with retries, backed by Hangfire.
 - **Brand kits** — palette, heading/body fonts, logo, button style, radius/spacing tokens and a
@@ -111,6 +115,10 @@ so the rest of the app still works. `Ai:Model` / `Ai:AdvancedModel` control whic
 design tier uses (defaults: `claude-sonnet-5` / `claude-opus-4-8`).
 
 The AI copy assistant uses the same key; without one it is hidden.
+
+GIF search needs a [GIPHY API key](https://developers.giphy.com/dashboard/): copy
+`frontend/.env.example` to `frontend/.env.local`, set `NEXT_PUBLIC_GIPHY_API_KEY` and restart the
+frontend. Without it the button is hidden (in development it shows these steps).
 
 Click tracking needs a public address recipients can reach: set `Tracking:PublicBaseUrl`
 (e.g. `https://mail.example.com`) once deployed. Until then the "Track clicks" option is shown

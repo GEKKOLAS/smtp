@@ -35,6 +35,7 @@ PRD ──▶ User Stories ──▶ Architecture + Security ──▶ Contracts
 | 12 | [12-implementation-plan.md](12-implementation-plan.md) | L | Milestones, phases, task breakdown, build plan |
 | 13 | [13-code-skeletons.md](13-code-skeletons.md) | N | Key backend & frontend module skeletons |
 | 14 | [14-outreach-studio.md](14-outreach-studio.md) | — | Post-MVP: Brand Kit, AI copy assistant, version compare, campaign analytics |
+| 15 | [15-landing-and-giphy.md](15-landing-and-giphy.md) | — | Post-MVP: public landing page, GIF search from GIPHY |
 
 ## Locked technology decisions
 
