@@ -15,8 +15,8 @@ sun/moon button; the choice is remembered. Screenshots use demo data.
 
 |                                                                     |                                                                     |
 | :-----------------------------------------------------------------: | :-----------------------------------------------------------------: |
-| ![Landing page, light](docs/screenshots/landing-light.png)          | ![Landing page, dark](docs/screenshots/landing-dark.png)            |
-| The public landing page, with a letter you can address and postmark | The same page in Nocturne                                           |
+| ![Landing page](docs/screenshots/landing-light.png)                 | ![Landing page at night](docs/screenshots/landing-dark.png)         |
+| The public landing page                                             | The same page with its night button on                              |
 | ![Dashboard, light](docs/screenshots/dashboard-light.png)          | ![Dashboard, dark](docs/screenshots/dashboard-dark.png)            |
 | Dashboard — setup progress, 30-day KPIs, send volume, replies waiting | The same dashboard in Nocturne                                     |
 | ![Template editor](docs/screenshots/template-editor-visual-light.png) | ![Template preview](docs/screenshots/template-editor-preview-dark.png) |

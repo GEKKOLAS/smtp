@@ -1,0 +1,10 @@
+# The image holds the API only, and no development settings or secrets.
+*
+!MailTemplateHub.Api/
+!MailTemplateHub.Application/
+!MailTemplateHub.Domain/
+!MailTemplateHub.Infrastructure/
+**/bin/
+**/obj/
+**/.env*
+**/appsettings.Development.json

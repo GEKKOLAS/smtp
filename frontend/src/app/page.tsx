@@ -1,11 +1,11 @@
-import { LandingPage } from "@/components/landing/landing-page";
-import { SignedInRedirect } from "@/components/landing/signed-in-redirect";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import { Landing } from "./landing";
+import { SignedInRedirect } from "./signed-in-redirect";
 
-const title = "Mail Template Hub: email templates sent from your own inbox";
+const title = "Mail Template Hub: your inbox, by design";
 const description =
-  "Design an email once, fill in the names, and send it from your own Gmail or Outlook address. Replies come back to you.";
+  "Build beautiful emails with AI and send them from Gmail or Outlook.";
 
 export const metadata: Metadata = {
   title,
@@ -19,9 +19,9 @@ export default async function Home() {
   const maySignedIn = (await cookies()).has("mth_csrf");
   return maySignedIn ? (
     <SignedInRedirect>
-      <LandingPage />
+      <Landing />
     </SignedInRedirect>
   ) : (
-    <LandingPage />
+    <Landing />
   );
 }

@@ -14,12 +14,11 @@ export function SignedInRedirect({ children }: { children: ReactNode }) {
     if (user) router.replace(homePath());
   }, [user, router]);
 
-  if (isLoading || user) {
+  if (isLoading || user)
     return (
-      <div className="flex min-h-full flex-1 items-center justify-center">
-        <p className="text-sm text-muted-foreground">Loading…</p>
-      </div>
+      <p role="status" className="m-auto">
+        Opening your workspace…
+      </p>
     );
-  }
   return children;
 }

@@ -6,15 +6,15 @@ Post-MVP. Two frontend-only additions: a public page at `/`, and GIF search in t
 
 | | |
 |---|---|
-| Route | `/`, public, rendered on the server |
+| Route | `/`, public, rendered on the server. `frontend/src/app/landing.tsx` with its own `landing.module.css` |
 | Signed in | Visitors with the `mth_csrf` cookie go through a session check: valid → `/dashboard` (`/inbox` on phones), stale → landing page. Visitors without it get the page at once |
-| Centerpiece | An interactive letter: type a name, pick one of two templates, press **Send it**, and it gets a postmark. It runs in the browser and sends nothing, and says so |
-| Themes | Mailroom and Nocturne, each with its own editor screenshot (`frontend/public/landing/`) |
-| Motion | The postmark only, when the visitor presses the button; off with `prefers-reduced-motion` |
+| Hero | "Your inbox, by design.", an illustrated envelope, **Create a template** → `/register` |
+| Demo | Three sample briefs (invitation, launch, newsletter), each with a ready-made design and a **Mobile** width. It calls no AI, and says the content is a sample |
+| Tour | Visual editor, brand kit and analytics, as screenshots with sample data (`frontend/public/landing/`) |
+| Themes | Its own palette, with a day/night button for the hero and footer. Independent of the app's Mailroom/Nocturne setting, and not remembered |
+| Motion | The envelope's entrance and hovers; off with `prefers-reduced-motion` |
 
-**Copy rules.** Only claims the product keeps: no invented customers, figures or prices. The
-analytics section repeats spec 14 (accepted is not delivered, no open rate). Features that depend
-on configuration appear only when configured (GIFs).
+**Copy rules.** Only claims the product keeps: no invented customers, figures or prices.
 
 **Not included:** privacy policy and terms. Google's OAuth verification needs both, linked from
 this page (12 §P7.3).

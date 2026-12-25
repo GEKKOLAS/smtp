@@ -184,32 +184,6 @@
   }
 }
 
-/* Airmail envelope edge, used on the landing page. */
-@utility airmail {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    var(--brand) 0 14px,
-    var(--card) 14px 28px,
-    var(--brand-2) 28px 42px,
-    var(--card) 42px 56px
-  );
-}
-
-/* The landing demo's postmark: comes down on the stamp once, when the visitor presses Send. */
-@utility postmark {
-  rotate: -9deg;
-  animation: postmark 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-}
-@keyframes postmark {
-  from {
-    opacity: 0;
-    scale: 1.7;
-  }
-}
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
